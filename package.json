@@ -60,5 +60,13 @@
   },
   "scripts": {
     "test": "node test/logic.test.mjs"
+  },
+  "homepage": "https://github.com/winniesi/dsh-clear-workspace#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winniesi/dsh-clear-workspace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/winniesi/dsh-clear-workspace/issues"
   }
 }
