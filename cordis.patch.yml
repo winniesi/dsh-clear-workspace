@@ -1,0 +1,11 @@
+# dsh-clear-workspace bundle patch.
+#
+# Composed into a profile either by listing "dsh-clear-workspace" in the
+# profile package.json's dsh.profile.bundles (what `dsh plugin add` does), or by
+# pasting the insert block below into the profile's cordis.patch.yml.
+#
+# `name` is the package specifier as installed in the profile's node_modules;
+# `id` stays equal to it so `/plugins/<id>/client.js` names the same string.
+- insert:
+    - id: dsh-clear-workspace
+      name: "dsh-clear-workspace"

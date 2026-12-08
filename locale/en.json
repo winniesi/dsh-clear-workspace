@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Archive older workspace conversations",
+    "description": "Adds an archive button to the left of each Workspace's “…” actions menu in the sidebar. One press archives that Workspace's conversations except the latest ten, after a confirmation that states how many will be archived. Only archiving — nothing is deleted. Archived conversations leave the sidebar by default and can be restored from the notice's Undo action or from View options → All conversations (show archived). Pinned conversations and conversations with running work are always kept. The button works on the current page and calls the existing Workspace archive operation."
+  }
+}
