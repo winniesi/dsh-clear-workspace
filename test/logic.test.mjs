@@ -68,7 +68,7 @@ function sessionsFor(rows) {
   assert.equal(plan.total, 10)
 }
 
-// Pinned, running, blank, subagent and archived members never become targets.
+// Pinned, running, blank, subagent, side and archived members never become targets.
 {
   const rows = [
     session('keep-newest', 200),
@@ -78,6 +78,7 @@ function sessionsFor(rows) {
     session('old-running', 4, { running: true }),
     session('old-blank', 3, { blank: true }),
     session('old-subagent', 2, { origin: 'subagent' }),
+    session('old-side', 2, { origin: 'side' }),
     session('old-archived', 1),
   ]
   const plan = planWorkspace(

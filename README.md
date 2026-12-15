@@ -20,8 +20,19 @@ conversations (show archived)** keeps them recoverable later.
 The confirmation also warns when the conversation you have open is among those
 to be archived: archiving it releases the main view.
 
-Subagent conversations, blank New Session rows and already-archived
-conversations are never counted.
+Subagent conversations, **side conversations** (hidden from the sidebar in
+DSH 0.3), blank New Session rows and already-archived conversations are never
+counted.
+
+## Compatibility
+
+- Requires **DSH `0.3.x`** (`engines.dsh: ^0.3.0-rc.2`); built and tested against
+  `0.3.0-rc.2`. Releases up to `1.0.0` targeted DSH `0.2.x` and are refused by
+  DSH 0.3.x.
+- Uses React 19 and `react-dom` from the shared browser module table; it ships
+  no copy of either.
+- Hand-written tooltip, dialog and notice use the host theme tokens; it imports
+  no Harness Client package.
 
 ## Install
 

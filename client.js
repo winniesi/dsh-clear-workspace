@@ -15,7 +15,8 @@
  *   so the main view is released when the open conversation is archived.
  * - **Same membership rule as the sidebar.** A Workspace's conversations are
  *   its `sessionIds`, read from the live Workspace snapshot; subagent children,
- *   blank sessions and archived sessions are never counted. Pinned and running
+ *   side conversations (hidden from the sidebar since DSH 0.3.0), blanks and
+ *   archived sessions are never counted. Pinned and running
  *   conversations are kept: a pin is an explicit "keep this", and archiving
  *   running work would need the Host's stop-and-archive refusal path.
  * - **The header has no slot, so the button is placed into it.** ui-workspace
@@ -224,8 +225,9 @@ window.__ModuleLoader__.load({
      * Membership is the Workspace's own `sessionIds`. Members are kept in
      * descending recency (`updatedAt`, the latest user prompt or steer); the
      * newest `keep` are retained and every older one becomes a target.
-     * Subagent children, blanks and already-archived Sessions never count;
-     * pinned and running ones are reported but never archived.
+     * Subagent children, side conversations (hidden from the sidebar since DSH
+     * 0.3.0), blanks and already-archived Sessions never count; pinned and
+     * running ones are reported but never archived.
      * @param workspacesSnapshot - `workspaces.list` snapshot.
      * @param sessionsSnapshot - `sessions.list` snapshot.
      * @param workspaceId - the header's Workspace.
@@ -245,7 +247,7 @@ window.__ModuleLoader__.load({
       for (const id of workspace.sessionIds ?? []) {
         const summary = byId[id]
         if (summary === undefined) continue
-        if (summary.blank === true || summary.origin === 'subagent') continue
+        if (summary.blank === true || summary.origin === 'subagent' || summary.origin === 'side') continue
         if (archived.has(id)) continue
         if (pinned.has(id)) {
           keptPinned.push(id)
